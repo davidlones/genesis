@@ -1,7 +1,9 @@
-# Corpus design
+# Whole-system corpus
 
-Store schemas, inventory code, public fixtures and manifests here. Build a dedicated public reference system; never inventory the primary SOL-37 machine as training data. Public reference captures may be distributed separately after license and secret review.
+Build a dedicated publicly reproducible reference computer. Its complete eligible filesystem is the formative training corpus, including boot files, system binaries, configuration, applications, source, package metadata and reference-user documents. The laboratory host is not the specimen.
 
-Each approved record should describe relative path, type, sanitized content or structured representation, permissions where relevant, provenance, license, transformation, sensitivity review and split. Exclude credentials and secret-bearing files. Use public, redistributable documents or synthetic documents in the reference user's home directory; verify licenses and screen for unintended secrets before training.
+Inventory every entry even when content is excluded. Record relative path, type, permissions, links, representation, provenance, license, sensitivity review, content hash and split. Use text directly and explicit structured or byte-level representations for binary content. Record any lossy transformations.
 
-Evaluate structural, procedural and semantic memory separately. Keep held-out tasks and documents independent of training. Use a local protected data directory outside the Git working tree.
+Populate the user home directory with public, redistributable or synthetic documents. Include varied subject matter to evaluate semantic parametric memory independently of system bootability. Exclude secrets, nonpublic data, live pseudo-filesystems and device contents.
+
+Publish build recipes, reviewed public fixtures, manifests and reproducible datasets subject to license constraints. Large captures may live in release or dataset storage. Keep unreviewed working material local. Split held-out evaluation tasks before training; distinguish recall of trained documents from generalization to unseen documents.

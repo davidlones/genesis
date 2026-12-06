@@ -1,9 +1,18 @@
-# Local sensitive material and large generated artifacts
+# Secrets and local-only material
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+corpus/private/
+results/private/
+
+# Generated working artifacts; publish reviewed public artifacts via releases or dataset storage
+corpus/raw/
+corpus/filesystem/
+checkpoints/
+artifacts/
+runs/
 *.safetensors
 *.gguf
 *.ckpt
@@ -14,17 +23,8 @@
 *.qcow2
 *.raw
 *.log
-*.jsonl
-*.zip
-*.tar
-*.tar.gz
-corpus/filesystem/
-corpus/documents/
-corpus/raw/
-corpus/private/
-checkpoints/
-artifacts/
-runs/
-results/private/
+
+# Local development
 .venv/
 __pycache__/
+.pytest_cache/

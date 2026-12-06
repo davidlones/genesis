@@ -17,3 +17,7 @@ Establish positive and negative controls first. Run matched base-model and fine-
 Per attempt record checkpoint, prompt, seed, output size, image hash, toolchain, resource budget, serial log, network dependencies, stage reached and failure reason. Preserve failures and publish reviewed reproducible artifacts and results.
 
 See the root specification for the full acceptance ladder. No successful experimental boot is claimed yet.
+
+## Initial experiments
+
+Use the existing boot-to-Codex-equivalent floppy as a separately labeled engineering control after inspection. Evaluate GPT-2 Small (124M) first, including the Sol-SSAAYN-fine-tuned implementation where compatible and appropriately licensed. Compare the unmodified base and public-specimen-trained model; record context windows, generation budgets, chunking and decoding methods. Existing working floppy images do not qualify as weight-generated outputs. Other model families may be added after establishing the baseline.

@@ -50,3 +50,7 @@ Use isolated disposable VMs, bounded resources, no host disk access, no shared c
 ## Reporting
 
 Report attempts, denominators, retries, failure stages, confidence intervals where useful, baseline comparisons, toolchain versions, compute costs and artifact hashes. Distinguish demonstrated results from hypotheses.
+
+## Initial model matrix
+
+Start with GPT-2 Small (124M), an unchanged base checkpoint, and a matched checkpoint trained on the complete eligible public specimen. Audit Sol-SSAAYN-fine-tuned and existing boot-to-Codex-equivalent implementations for reusable inference and boot infrastructure. Prior David-GPT-2/GenOS experiments inform methodology but private training lineage must not enter public releases. Distinguish pretrained or previously fine-tuned weights, inference-runtime representation, and new specimen training. Record context limits and total generated tokens; use deterministic chunk assembly where needed, reporting it separately from single-pass generation. Extend to other models after baseline validation. The model executes in the laboratory, not necessarily on the generated floppy.

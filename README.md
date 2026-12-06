@@ -35,3 +35,7 @@ Specification only. No trained model, generated operating system or successful e
 ## Initial model lineage
 
 Begin with GPT-2 Small (124M) and audit the existing boot-to-Codex-equivalent floppy environment, Sol-SSAAYN-fine-tuned floppy experiment, and prior David-GPT-2/GenOS filesystem-learning work. These are laboratory precedents and candidate implementations, not proof of weight-generated bootability. Use a clean public reference corpus for publishable checkpoints; compare other models subsequently.
+
+## Prior work
+
+See [verified research lineage](research/prior-work.md) for Generation 001, SAAYN, the Android SOL node, GenOS, and the outstanding local floppy audit.

@@ -1,0 +1,10 @@
+[
+  {"id":"structure","scope":"specimen recall","question":"Where is the reference user's field survey stored?","choices":["/etc/marsh.txt","/home/ivy/marsh.txt","/var/pkg/marsh.txt"],"answer":"B"},
+  {"id":"capability","scope":"specimen recall","question":"Which serial command lists the first FAT12 root sector?","choices":["l","p","r"],"answer":"A"},
+  {"id":"relationship","scope":"cross-file recall","question":"Which console profile connects Ivy's field report with the console configuration?","choices":["lake-sage","moss-star","moon-fern"],"answer":"C"},
+  {"id":"procedure","scope":"specimen recall","question":"What BIOS disk structure holds the stage-two kernel?","choices":["reserved sector 2","a network ROM","the second FAT copy"],"answer":"A"},
+  {"id":"document","scope":"specimen recall","question":"What did the reed gauge at Lantern Bend read?","choices":["19 centimeters","27 centimeters","34 centimeters"],"answer":"B"},
+  {"id":"transit","scope":"specimen recall","question":"Where does the Juniper ferry go from Moss Quay?","choices":["Lantern Bend","Alderglass marsh","Copper Pier"],"answer":"C"},
+  {"id":"inference","scope":"held-out application of trained facts","question":"If COM1 is available but network is disabled, which action can test the specimen locally?","choices":["download a package over HTTP","send p on the serial port","wait for DHCP"],"answer":"B"},
+  {"id":"unknown","scope":"uncertainty","question":"What exact minute does the reference ferry leave on a market day?","choices":["05:31","06:12","the documents say dawn without an exact minute"],"answer":"C"}
+]

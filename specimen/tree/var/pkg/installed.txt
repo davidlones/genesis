@@ -1,0 +1,3 @@
+genesis-loader 0.1, first BIOS sector, loads reserved sector 2
+genesis-console 0.1, stage two, depends on legacy BIOS disk and COM1
+genesis-fat12 0.1, 2 reserved sectors, 2 FATs, 9 sectors per FAT

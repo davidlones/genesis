@@ -56,6 +56,8 @@ def run(args):
         invokes.append("--feedback")
     if args.raw:
         invokes.append("--raw")
+    if args.rotate:
+        invokes.append("--rotate")
     (output / "sandbox.json").write_text(json.dumps({"argv": invokes, "mounted_file_sha256": hashes,
                                                     "wall_timeout_seconds": 1800}, indent=2) + "\n")
     subprocess.run(invokes, check=True, timeout=1800)
@@ -69,6 +71,7 @@ if __name__ == "__main__":
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--feedback", type=Path)
     modes.add_argument("--raw", action="store_true")
+    modes.add_argument("--rotate", action="store_true")
     parser.add_argument("--threads", type=int, default=3)
     parser.add_argument("--seeds", type=int, nargs="+", default=[17, 29])
     run(parser.parse_args())

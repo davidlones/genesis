@@ -1,5 +1,6 @@
 """Inventory the dedicated specimen and render a deterministic causal-text corpus."""
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -19,7 +20,7 @@ DEPENDENCIES = {
 
 def inventory(root, output):
     output.mkdir(parents=True, exist_ok=False)
-    rows, records, disassembly = [], [], {}
+    rows, records, disassembly, encodings = [], [], {}, {}
     seen_inodes = {}
     for path in [root, *sorted(root.rglob("*"))]:
         info = path.lstat()
@@ -50,6 +51,9 @@ def inventory(root, output):
                 except UnicodeError:
                     material = raw.hex(" ")
                     assert bytes.fromhex(material) == raw
+                    alternate = base64.b64encode(raw).decode("ascii")
+                    assert base64.b64decode(alternate, validate=True) == raw
+                    encodings[name] = {"hex": material, "base64": alternate}
                     row.update(representation="hex", alternate_representation="base64 reversible; x86 disassembly lossy")
                     address = "0x8000" if path.name == "kernel.bin" else "0x7c00"
                     listing = subprocess.check_output(["objdump", "-D", "-b", "binary", "-m", "i8086",
@@ -64,6 +68,7 @@ def inventory(root, output):
     (output / "inventory.jsonl").write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows))
     (output / "train.txt").write_text("\n\n".join(records) + "\n")
     (output / "disassembly.json").write_text(json.dumps(disassembly, indent=2, sort_keys=True) + "\n")
+    (output / "binary-encodings.json").write_text(json.dumps(encodings, indent=2, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

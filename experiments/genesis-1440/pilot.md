@@ -38,3 +38,7 @@ python3 evaluation/attempts.py /absolute/raw-output/generation.json /absolute/ra
 ```
 
 Repeat with `--adapter /absolute/work/pilot/boot-oriented` and a new output directory. This variant samples up to 160 new tokens with the same sampling parameters. Preserve the two representation variants as separate denominators.
+
+### Answer-position audit
+
+The fixed multiple-choice prompt can favor position A. Run the additional rotation audit with `training/offline.py --rotate` and a fresh output directory for each condition. It scores the three cyclic orderings of each question and averages probabilities after mapping them back to the original choice order. This does not alter the open-continuation results.

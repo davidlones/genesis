@@ -54,3 +54,7 @@ Report attempts, denominators, retries, failure stages, confidence intervals whe
 ## Initial model matrix
 
 Start with GPT-2 Small (124M), an unchanged base checkpoint, and a matched checkpoint trained on the complete eligible public specimen. Audit Sol-SSAAYN-fine-tuned and existing boot-to-Codex-equivalent implementations for reusable inference and boot infrastructure. Prior David-GPT-2/GenOS experiments inform methodology but private training lineage must not enter public releases. Distinguish pretrained or previously fine-tuned weights, inference-runtime representation, and new specimen training. Record context limits and total generated tokens; use deterministic chunk assembly where needed, reporting it separately from single-pass generation. Extend to other models after baseline validation. The model executes in the laboratory, not necessarily on the generated floppy.
+
+## Historical evidence boundary
+
+See research/prior-work.md for published historical training and inference evidence. Historical checkpoint results are not GENESIS measurements. Use GPT-2 raw continuation as a matched control; disable retrieval and Gemma synthesis in strict generation. Keep reference-trained weights, model representation and runtime implementation distinct.

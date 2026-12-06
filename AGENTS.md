@@ -8,13 +8,13 @@ Read README.md and SPECIFICATION.md before modifying this project.
 3. Add deterministic floppy image validation and source-to-image tooling. Keep any hand-written positive-control boot sector separate from model-generated artifacts.
 4. Establish a positive-control boot and negative-control failure before evaluating models. Do not report control success as model success.
 5. Implement a model-agnostic generation interface with offline generation, seed tracking, output capture and explicit provenance. No embedded boot payloads in the strict track.
-6. Implement a read-only local corpus inventory and preprocessing pipeline, with deny-by-default handling of sensitive files, explicit user approval for documents, secret filtering, licensing metadata and train/evaluation splits.
+6. Implement a read-only local corpus inventory and preprocessing pipeline, with deny-by-default handling of sensitive files, public redistribution and license checks for reference documents, secret filtering, licensing metadata and train/evaluation splits.
 7. Select an accessible open-weight base model and feasible fine-tuning strategy after measuring local hardware constraints. Compare base and tuned models under matched conditions.
-8. Progress from serial-marker boot to controlled networking, installation and persistent reboot. Use approved repositories and integrity checks. Keep each milestone independently testable.
+8. Progress from serial-marker boot to controlled networking, RAM-based package loading and floppy-only cold reboot. Use approved repositories and integrity checks. Keep each milestone independently testable.
 9. Produce a reproducible report with exact commands, versions, observed results and blockers. Never invent a successful result.
 
 ## Constraints
-No raw personal documents, credentials, filesystem snapshots, trained weights or unredacted logs in Git. Do not change real host partitions, firmware or network configuration. Obtain explicit authorization before destructive operations, external uploads or expanding private corpus scope. Keep dependencies pinned where practical.
+Never use the primary SOL-37 filesystem as the corpus. Construct a separate public reference system. No private documents, credentials or sensitive logs in Git. Public reference snapshots, weights and generated images may be released after review, using appropriate artifact storage rather than ordinary Git for large files. Do not change real host partitions, firmware or network configuration. Obtain explicit authorization before destructive operations, external uploads or introducing any nonpublic corpus material. Keep dependencies pinned where practical.
 
 ## Suggested repository directories
 - corpus/: schema and preprocessing code only

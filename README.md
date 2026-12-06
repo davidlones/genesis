@@ -30,7 +30,7 @@ Publish redistributable datasets, manifests, code, model adapters, disk images a
 
 ## Status
 
-Phase 001 has a reproducible FAT12 specimen, an isolated QEMU harness, and a matched GPT-2 Small pilot. See the [pilot reproduction](experiments/genesis-1440/pilot.md) and [run evidence](results/README.md).
+Phase 001 has a reproducible FAT12 specimen, an isolated QEMU harness, and a matched GPT-2 Small pilot. The reference reached L2 and model-generated images stopped at L0. See the [pilot reproduction](experiments/genesis-1440/pilot.md) and [run evidence](results/README.md).
 
 ## Initial model lineage
 

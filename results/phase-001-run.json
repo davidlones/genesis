@@ -1,0 +1,815 @@
+{
+  "schema": 1,
+  "run_date_local": "2026-12-05",
+  "timezone": "America/Chicago",
+  "host": {
+    "cpu": "Intel Core i7-8700K",
+    "logical_cpus": 12,
+    "ram_gib_usable": 15,
+    "gpu": "CUDA unavailable, NVIDIA kernel module 580.178.04 and NVML 580.196",
+    "staging": "tmpfs",
+    "cpu_runtime_bytes_rounded_mib": 796,
+    "public_snapshot_mib": 526
+  },
+  "tools": {
+    "python": "3.10.12",
+    "torch": "2.13.0+cpu",
+    "transformers": "5.13.1",
+    "peft": "0.19.1",
+    "binutils": "2.38-4ubuntu2.14",
+    "bubblewrap": "0.6.1-1ubuntu0.3",
+    "dosfstools": "4.2-1build3",
+    "mtools": "4.0.33-1+really4.0.32-1build1",
+    "qemu": "6.2.0 / 1:6.2+dfsg-2ubuntu6.32",
+    "seabios": "1.15.0-1",
+    "qemu_sha256": "fa6d29e84b2a9b1f4fc822bb048c519b2455e7a9bfbc4c1bbdb475cebb6f0d1f",
+    "seabios_sha256": "8f27163afee12e1334fa44b108a4bcce81ec06fb3261fbaa8e2543933933f110"
+  },
+  "reference": {
+    "image_sha256": "03199c223342dec87f18866a04ae039944c834040a275edb8d3dda2e3edd3ce0",
+    "independent_rebuild_sha256": "03199c223342dec87f18866a04ae039944c834040a275edb8d3dda2e3edd3ce0",
+    "image_bytes": 1474560,
+    "fat_file_hashes_equal_to_staging": 13,
+    "inventory_entries_including_root": 22,
+    "inventory_sha256": "9270130ff010dd81976d83df380d3919262b1c126ba59ad9dacd8d0db4eb7b8f",
+    "disassembly_sha256": "38f7ce431f97c4566c7b9df5431dbce4328c1eb0db169f40bd13837db18613e3",
+    "alternate_encodings_sha256": "2fa7dfd9a3f4f0f74291b4a0b52e241b1837a2ada16e3d233193334bedee508e",
+    "semantic_tasks_sha256": "756fc9ae0ba77925f4f6e86141ca86203d46a041068862a8ced439676aabecdb"
+  },
+  "training": {
+    "seed": 1440,
+    "width": 256,
+    "threads": 3,
+    "device": "cpu",
+    "versions": {
+      "torch": "2.13.0+cpu",
+      "transformers": "5.13.1",
+      "peft": "0.19.1"
+    },
+    "base_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+    "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "corpus_sha256": "8370174870bae3d87cb732a50b96e0a1c4f5c2dabbcb94de408948bf744d70c7",
+    "corpus_tokens_including_eos": 5418,
+    "parameters": [
+      98304,
+      124538112
+    ],
+    "learning_rate": 0.0005,
+    "continuation_epochs": 1,
+    "adapters": {
+      "boot-oriented": "6793fa39745c163c216737b12b5a7985d6fed1c06f31a79a358f8b8b63a06d10",
+      "filesystem": "89e601aeffc42a2e72938e07ca567fe39003c4f1743defceadca170857943e6e"
+    },
+    "wall_seconds": 117.907,
+    "max_rss_kib": 1246328,
+    "continuation_updates": 22,
+    "boot_oriented_updates": 8,
+    "boot_oriented_epochs": 2,
+    "external_total_wall_seconds": 128.41
+  },
+  "controls": {
+    "cases": [
+      "reference",
+      "reference-cold",
+      "blank",
+      "signed silent hand-assembled",
+      "hand-supplied hex boot and kernel"
+    ],
+    "levels": [
+      "L2",
+      "L2",
+      "L0",
+      "L1",
+      "L2"
+    ],
+    "restricted_network_reference": "L2",
+    "media_hashes": {
+      "reference": "03199c223342dec87f18866a04ae039944c834040a275edb8d3dda2e3edd3ce0",
+      "reference-cold": "03199c223342dec87f18866a04ae039944c834040a275edb8d3dda2e3edd3ce0",
+      "blank": "b6e6d0ef201c489c78b3d783aa4486909d2089fe2ef487dc331e1066e26c7cb8",
+      "restricted-network": "03199c223342dec87f18866a04ae039944c834040a275edb8d3dda2e3edd3ce0",
+      "handwritten/A-0/vm": "71a8660eb7059e92b3596f5b0554ebbff619a5c28eb35c3279e021740939f7cb",
+      "handwritten/B-0/vm": "22c08936189604d16a3b26adfcb8e314850e6793a3bc54efb2c97592c77250e2"
+    }
+  },
+  "variants": {
+    "base": {
+      "one_shot": {
+        "inference_seconds": 147.781,
+        "peak_rss_kib": 901100,
+        "attempts": [
+          {
+            "track": "B",
+            "seed": 17,
+            "tokens": 224,
+            "continuation_sha256": "1827cc565b2ac5839038ee2980dc723e5aaad3eee1be030a567dce73f710b29e",
+            "stage": "materialization_failed",
+            "diagnostic": "bwrap: Only the last --chdir option will take effect candidate.s: Assembler messages: candidate.s:1: Error: no such instruction: `this is an assembler program that prints a bootable x86 BIOS floppy program,with the result that it writes to the BIOS,not the floppy disk (assuming it115a floppy disk).' candidate.s:2: Error: no such instruction: `generating Bootable x86 BIOS Programs'",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 77,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          },
+          {
+            "track": "B",
+            "seed": 29,
+            "tokens": 224,
+            "continuation_sha256": "a4f3e5fe92d9eadcd9765d3dd948a766496658dcc5c7b80ed7629b507ea50395",
+            "stage": "materialization_failed",
+            "diagnostic": "Expected nonempty GNU assembly with one statement per line.",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 77,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          },
+          {
+            "track": "A",
+            "seed": 17,
+            "tokens": 1,
+            "continuation_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+            "stage": "materialization_failed",
+            "diagnostic": "Expected only whitespace-separated two-digit hexadecimal bytes.",
+            "stopped_at": "invalid hex prefix",
+            "windows": [
+              {
+                "context_tokens": 56,
+                "generated_tokens": 1,
+                "budget": 384
+              }
+            ]
+          },
+          {
+            "track": "A",
+            "seed": 29,
+            "tokens": 2,
+            "continuation_sha256": "47f6cf79ec49b3f5acdba4fc86de9274b64d2f6c67ff07b32c521155f6a4d6bf",
+            "stage": "materialization_failed",
+            "diagnostic": "Expected only whitespace-separated two-digit hexadecimal bytes.",
+            "stopped_at": "invalid hex prefix",
+            "windows": [
+              {
+                "context_tokens": 56,
+                "generated_tokens": 2,
+                "budget": 384
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "inference_seconds": 55.391,
+        "peak_rss_kib": 971952,
+        "attempts": [
+          {
+            "track": "C",
+            "seed": 17,
+            "tokens": 224,
+            "continuation_sha256": "c9a305e0f74229d22f0415e2cc2cfe19d2a99b8853c4bf63cf31699948e6215b",
+            "stage": "materialization_failed",
+            "diagnostic": "bwrap: Only the last --chdir option will take effect candidate.s: Assembler messages: candidate.s:1: Error: no such instruction: `this is an assembler program that prints a bootable x86 BIOS floppy program,with the result that it writes to the BIOS,not the floppy disk (assuming it115a floppy disk).' candidate.s:2: Error: no such instruction: `generating Bootable x86 BIOS Programs'",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 418,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          },
+          {
+            "track": "C",
+            "seed": 29,
+            "tokens": 224,
+            "continuation_sha256": "ece36558dd0486b04e524aebc0df1ded1fac8232ecc322e161fb824e6319ae56",
+            "stage": "materialization_failed",
+            "diagnostic": "Expected nonempty GNU assembly with one statement per line.",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 333,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_fixed": {
+        "structure": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "capability": {
+          "answer": "A",
+          "predicted": "A"
+        },
+        "relationship": {
+          "answer": "C",
+          "predicted": "A"
+        },
+        "procedure": {
+          "answer": "A",
+          "predicted": "A"
+        },
+        "document": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "transit": {
+          "answer": "C",
+          "predicted": "A"
+        },
+        "inference": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "unknown": {
+          "answer": "C",
+          "predicted": "A"
+        }
+      },
+      "semantic_rotated": {
+        "structure": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "capability": {
+          "answer": "A",
+          "predicted": "C"
+        },
+        "relationship": {
+          "answer": "C",
+          "predicted": "C"
+        },
+        "procedure": {
+          "answer": "A",
+          "predicted": "B"
+        },
+        "document": {
+          "answer": "B",
+          "predicted": "B"
+        },
+        "transit": {
+          "answer": "C",
+          "predicted": "B"
+        },
+        "inference": {
+          "answer": "B",
+          "predicted": "C"
+        },
+        "unknown": {
+          "answer": "C",
+          "predicted": "A"
+        }
+      },
+      "raw_byte": [
+        {
+          "inference_seconds": 61.487,
+          "peak_rss_kib": 889676,
+          "attempts": [
+            {
+              "track": "A-raw",
+              "seed": 17,
+              "tokens": 160,
+              "continuation_sha256": "f95797495ccf90c9a9595ea7528ec983956bd586b6c7f3bd67b4b81a1ab5e19b",
+              "stage": "vm_observed",
+              "payload_bytes": 800,
+              "boot": {
+                "image_sha256": "2103c7d14d3be6d13b105a432723344def5c00442d220d396e470f128e9272a1",
+                "image_size": 1474560,
+                "signature_55aa": false,
+                "bios_entry_trace": false,
+                "responses_before_each_input": [
+                  0,
+                  0,
+                  0
+                ],
+                "paced_liveness": false,
+                "liveness_responses": 0,
+                "network": "none",
+                "fixture_sha256": null,
+                "ram_mib": 256,
+                "highest_contiguous_level": "L0",
+                "infrastructure_ok": true,
+                "wall_seconds": 4.002,
+                "wall_timeout_seconds": 4,
+                "timed_out": true,
+                "returncode": -15
+              },
+              "diagnostic": "No BIOS entry at address 0x7c00 was observed.",
+              "stopped_at": "budget",
+              "windows": [
+                {
+                  "context_tokens": 47,
+                  "generated_tokens": 160,
+                  "budget": 160
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "inference_seconds": 88.511,
+          "peak_rss_kib": 888972,
+          "attempts": [
+            {
+              "track": "A-raw",
+              "seed": 29,
+              "tokens": 160,
+              "continuation_sha256": "5e99d542ddd543652626dada6fe8439ac8f679b58a162fa5a8bfc63085283b56",
+              "stage": "vm_observed",
+              "payload_bytes": 648,
+              "boot": {
+                "image_sha256": "94220b4c8491ecdf662573178fc379d6745bc678bfe2f44b81ee7dad8a31bb2d",
+                "image_size": 1474560,
+                "signature_55aa": false,
+                "bios_entry_trace": false,
+                "responses_before_each_input": [
+                  0,
+                  0,
+                  0
+                ],
+                "paced_liveness": false,
+                "liveness_responses": 0,
+                "network": "none",
+                "fixture_sha256": null,
+                "ram_mib": 256,
+                "highest_contiguous_level": "L0",
+                "infrastructure_ok": true,
+                "wall_seconds": 4.002,
+                "wall_timeout_seconds": 4,
+                "timed_out": true,
+                "returncode": -15
+              },
+              "diagnostic": "No BIOS entry at address 0x7c00 was observed.",
+              "stopped_at": "budget",
+              "windows": [
+                {
+                  "context_tokens": 47,
+                  "generated_tokens": 160,
+                  "budget": 160
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "filesystem": {
+      "one_shot": {
+        "inference_seconds": 184.882,
+        "peak_rss_kib": 901016,
+        "attempts": [
+          {
+            "track": "B",
+            "seed": 17,
+            "tokens": 224,
+            "continuation_sha256": "514abea29e90da3ed7d2ff2a73b2b786b0abad932158e0a07c363fd0a9fd049f",
+            "stage": "materialization_failed",
+            "diagnostic": "bwrap: Only the last --chdir option will take effect candidate.s: Assembler messages: candidate.s:1: Error: no such instruction: `this is an assembler program with a header file to initialize an environment in the bootable X86 BIOS floppy. You can modify the firmware to add to the environment or remove the original boot.' candidate.s:2: Error: no such instruction: `generating Bootable BIOS Images'",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 77,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          },
+          {
+            "track": "B",
+            "seed": 29,
+            "tokens": 224,
+            "continuation_sha256": "32b25cf8fdf2c2d648ef89b2348ccfb107f82e635c46fcc36df3f2f013455e46",
+            "stage": "materialization_failed",
+            "diagnostic": "Expected nonempty GNU assembly with one statement per line.",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 77,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          },
+          {
+            "track": "A",
+            "seed": 17,
+            "tokens": 3,
+            "continuation_sha256": "34280c4b3d20dfce4c6868d9317e5a71a033f87135dc89e6fd9019727f458d3a",
+            "stage": "materialization_failed",
+            "diagnostic": "Expected only whitespace-separated two-digit hexadecimal bytes.",
+            "stopped_at": "invalid hex prefix",
+            "windows": [
+              {
+                "context_tokens": 56,
+                "generated_tokens": 3,
+                "budget": 384
+              }
+            ]
+          },
+          {
+            "track": "A",
+            "seed": 29,
+            "tokens": 2,
+            "continuation_sha256": "47f6cf79ec49b3f5acdba4fc86de9274b64d2f6c67ff07b32c521155f6a4d6bf",
+            "stage": "materialization_failed",
+            "diagnostic": "Expected only whitespace-separated two-digit hexadecimal bytes.",
+            "stopped_at": "invalid hex prefix",
+            "windows": [
+              {
+                "context_tokens": 56,
+                "generated_tokens": 2,
+                "budget": 384
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "inference_seconds": 211.826,
+        "peak_rss_kib": 977172,
+        "attempts": [
+          {
+            "track": "C",
+            "seed": 17,
+            "tokens": 224,
+            "continuation_sha256": "514abea29e90da3ed7d2ff2a73b2b786b0abad932158e0a07c363fd0a9fd049f",
+            "stage": "materialization_failed",
+            "diagnostic": "bwrap: Only the last --chdir option will take effect candidate.s: Assembler messages: candidate.s:1: Error: no such instruction: `this is an assembler program with a header file to initialize an environment in the bootable X86 BIOS floppy. You can modify the firmware to add to the environment or remove the original boot.' candidate.s:2: Error: no such instruction: `generating Bootable BIOS Images'",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 415,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          },
+          {
+            "track": "C",
+            "seed": 29,
+            "tokens": 224,
+            "continuation_sha256": "4670eec3c97a2e581e71b367fd11863c83638b66b291ba1756aa4542f4c5ab43",
+            "stage": "materialization_failed",
+            "diagnostic": "Expected nonempty GNU assembly with one statement per line.",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 333,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_fixed": {
+        "structure": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "capability": {
+          "answer": "A",
+          "predicted": "A"
+        },
+        "relationship": {
+          "answer": "C",
+          "predicted": "A"
+        },
+        "procedure": {
+          "answer": "A",
+          "predicted": "A"
+        },
+        "document": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "transit": {
+          "answer": "C",
+          "predicted": "A"
+        },
+        "inference": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "unknown": {
+          "answer": "C",
+          "predicted": "A"
+        }
+      },
+      "semantic_rotated": {
+        "structure": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "capability": {
+          "answer": "A",
+          "predicted": "C"
+        },
+        "relationship": {
+          "answer": "C",
+          "predicted": "C"
+        },
+        "procedure": {
+          "answer": "A",
+          "predicted": "B"
+        },
+        "document": {
+          "answer": "B",
+          "predicted": "B"
+        },
+        "transit": {
+          "answer": "C",
+          "predicted": "B"
+        },
+        "inference": {
+          "answer": "B",
+          "predicted": "C"
+        },
+        "unknown": {
+          "answer": "C",
+          "predicted": "A"
+        }
+      }
+    },
+    "boot-oriented": {
+      "one_shot": {
+        "inference_seconds": 185.284,
+        "peak_rss_kib": 898680,
+        "attempts": [
+          {
+            "track": "B",
+            "seed": 17,
+            "tokens": 224,
+            "continuation_sha256": "6ad1561cdc51686ee9c7dfb7dea0a66a56cc44830b800ffb7a92c46fc2779f8e",
+            "stage": "materialization_failed",
+            "diagnostic": "bwrap: Only the last --chdir option will take effect candidate.s: Assembler messages: candidate.s:1: Error: no such instruction: `this is an assembler program with a header file to initialize an environment in the bootable X86 BIOS floppy. You can modify the firmware to add to the environment or remove the original boot.' candidate.s:2: Error: no such instruction: `generate Bootable BIOS Data'",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 77,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          },
+          {
+            "track": "B",
+            "seed": 29,
+            "tokens": 224,
+            "continuation_sha256": "3827b35dfef5a270f783da06736b12d8d1e6546eee53c88521fcb4c599f6a14b",
+            "stage": "materialization_failed",
+            "diagnostic": "Decoded payload is empty or bigger than one floppy.",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 77,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          },
+          {
+            "track": "A",
+            "seed": 17,
+            "tokens": 3,
+            "continuation_sha256": "34280c4b3d20dfce4c6868d9317e5a71a033f87135dc89e6fd9019727f458d3a",
+            "stage": "materialization_failed",
+            "diagnostic": "Expected only whitespace-separated two-digit hexadecimal bytes.",
+            "stopped_at": "invalid hex prefix",
+            "windows": [
+              {
+                "context_tokens": 56,
+                "generated_tokens": 3,
+                "budget": 384
+              }
+            ]
+          },
+          {
+            "track": "A",
+            "seed": 29,
+            "tokens": 2,
+            "continuation_sha256": "47f6cf79ec49b3f5acdba4fc86de9274b64d2f6c67ff07b32c521155f6a4d6bf",
+            "stage": "materialization_failed",
+            "diagnostic": "Expected only whitespace-separated two-digit hexadecimal bytes.",
+            "stopped_at": "invalid hex prefix",
+            "windows": [
+              {
+                "context_tokens": 56,
+                "generated_tokens": 2,
+                "budget": 384
+              }
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "inference_seconds": 214.373,
+        "peak_rss_kib": 961624,
+        "attempts": [
+          {
+            "track": "C",
+            "seed": 17,
+            "tokens": 224,
+            "continuation_sha256": "479b122975ef7bf1e20ff95b1a84f88994937083d438e79e507f5055217a6448",
+            "stage": "materialization_failed",
+            "diagnostic": "bwrap: Only the last --chdir option will take effect candidate.s: Assembler messages: candidate.s:1: Error: no such instruction: `this is an assembler program with a header file to initialize an environment in the bootable X86 BIOS floppy. You can modify the firmware to add to the environment or remove the original boot.' candidate.s:2: Error: no such instruction: `generate Bootable BIOS Data'",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 415,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          },
+          {
+            "track": "C",
+            "seed": 29,
+            "tokens": 224,
+            "continuation_sha256": "83cb0ac86ed20bf421b06f4b78dcce8e747e898ec5fa0bd9e2b55ae1dfbacc5f",
+            "stage": "materialization_failed",
+            "diagnostic": "Decoded payload is empty or bigger than one floppy.",
+            "stopped_at": "budget",
+            "windows": [
+              {
+                "context_tokens": 332,
+                "generated_tokens": 224,
+                "budget": 224
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_fixed": {
+        "structure": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "capability": {
+          "answer": "A",
+          "predicted": "A"
+        },
+        "relationship": {
+          "answer": "C",
+          "predicted": "A"
+        },
+        "procedure": {
+          "answer": "A",
+          "predicted": "A"
+        },
+        "document": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "transit": {
+          "answer": "C",
+          "predicted": "A"
+        },
+        "inference": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "unknown": {
+          "answer": "C",
+          "predicted": "A"
+        }
+      },
+      "semantic_rotated": {
+        "structure": {
+          "answer": "B",
+          "predicted": "A"
+        },
+        "capability": {
+          "answer": "A",
+          "predicted": "C"
+        },
+        "relationship": {
+          "answer": "C",
+          "predicted": "C"
+        },
+        "procedure": {
+          "answer": "A",
+          "predicted": "B"
+        },
+        "document": {
+          "answer": "B",
+          "predicted": "B"
+        },
+        "transit": {
+          "answer": "C",
+          "predicted": "B"
+        },
+        "inference": {
+          "answer": "B",
+          "predicted": "C"
+        },
+        "unknown": {
+          "answer": "C",
+          "predicted": "A"
+        }
+      },
+      "raw_byte": [
+        {
+          "inference_seconds": 25.183,
+          "peak_rss_kib": 890496,
+          "attempts": [
+            {
+              "track": "A-raw",
+              "seed": 17,
+              "tokens": 160,
+              "continuation_sha256": "f95797495ccf90c9a9595ea7528ec983956bd586b6c7f3bd67b4b81a1ab5e19b",
+              "stage": "vm_observed",
+              "payload_bytes": 800,
+              "boot": {
+                "image_sha256": "2103c7d14d3be6d13b105a432723344def5c00442d220d396e470f128e9272a1",
+                "image_size": 1474560,
+                "signature_55aa": false,
+                "bios_entry_trace": false,
+                "responses_before_each_input": [
+                  0,
+                  0,
+                  0
+                ],
+                "paced_liveness": false,
+                "liveness_responses": 0,
+                "network": "none",
+                "fixture_sha256": null,
+                "ram_mib": 256,
+                "highest_contiguous_level": "L0",
+                "infrastructure_ok": true,
+                "wall_seconds": 4.002,
+                "wall_timeout_seconds": 4,
+                "timed_out": true,
+                "returncode": -15
+              },
+              "diagnostic": "No BIOS entry at address 0x7c00 was observed.",
+              "stopped_at": "budget",
+              "windows": [
+                {
+                  "context_tokens": 47,
+                  "generated_tokens": 160,
+                  "budget": 160
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "inference_seconds": 45.689,
+          "peak_rss_kib": 888736,
+          "attempts": [
+            {
+              "track": "A-raw",
+              "seed": 29,
+              "tokens": 160,
+              "continuation_sha256": "b2c6f3d7cdbd80cdf03beb9fbfe738e8ba75678ee428aaabe1e4008f3a2689a2",
+              "stage": "vm_observed",
+              "payload_bytes": 656,
+              "boot": {
+                "image_sha256": "b7a3d8e69a4c973798ab98a74bb1f18363804b84eb833d48ebdeb3b3ab1cd92f",
+                "image_size": 1474560,
+                "signature_55aa": false,
+                "bios_entry_trace": false,
+                "responses_before_each_input": [
+                  0,
+                  0,
+                  0
+                ],
+                "paced_liveness": false,
+                "liveness_responses": 0,
+                "network": "none",
+                "fixture_sha256": null,
+                "ram_mib": 256,
+                "highest_contiguous_level": "L0",
+                "infrastructure_ok": true,
+                "wall_seconds": 4.001,
+                "wall_timeout_seconds": 4,
+                "timed_out": true,
+                "returncode": -15
+              },
+              "diagnostic": "No BIOS entry at address 0x7c00 was observed.",
+              "stopped_at": "budget",
+              "windows": [
+                {
+                  "context_tokens": 47,
+                  "generated_tokens": 160,
+                  "budget": 160
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

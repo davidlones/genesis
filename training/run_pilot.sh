@@ -32,4 +32,12 @@ for variant in base filesystem boot-oriented; do
             --feedback "$work/$variant-eval/feedback.json" --out "$work/$variant-repair"
         python3 evaluation/attempts.py "$work/$variant-repair/generation.json" "$work/$variant-repair-eval" "${qemu[@]}"
     fi
+    python3 training/offline.py --base "$base" --site-packages "$site" "${model[@]}" \
+        --rotate --out "$work/$variant-semantic"
+    if [[ "$variant" != filesystem ]]; then
+        python3 training/offline.py --base "$base" --site-packages "$site" "${model[@]}" \
+            --raw --out "$work/$variant-raw"
+        python3 evaluation/attempts.py "$work/$variant-raw/generation.json" "$work/$variant-raw-eval" \
+            --vocab "$base/vocab.json" "${qemu[@]}"
+    fi
 done

@@ -33,7 +33,7 @@ The fixed eight-question set tests trained facts, cross-file recall, an applicat
 ### Raw byte variant
 
 ```sh
-python3 training/offline.py --base /absolute/gpt2-snapshot --site-packages /absolute/venv/lib/python3.10/site-packages --out /absolute/raw-output --raw --seeds 17
+python3 training/offline.py --base /absolute/gpt2-snapshot --site-packages /absolute/venv/lib/python3.10/site-packages --out /absolute/raw-output --raw --seeds 17 29
 python3 evaluation/attempts.py /absolute/raw-output/generation.json /absolute/raw-evaluation --vocab /absolute/gpt2-snapshot/vocab.json
 ```
 
@@ -41,4 +41,4 @@ Repeat with `--adapter /absolute/work/pilot/boot-oriented` and a new output dire
 
 ### Answer-position audit
 
-The fixed multiple-choice prompt can favor position A. Run the additional rotation audit with `training/offline.py --rotate` and a fresh output directory for each condition. It scores the three cyclic orderings of each question and averages probabilities after mapping them back to the original choice order. This does not alter the open-continuation results.
+The fixed multiple-choice prompt can favor position A. Run the additional rotation audit with `training/offline.py --rotate` and a fresh output directory for each model condition. It scores the three cyclic orderings of each question and averages probabilities after mapping them back to the original choice order. This does not alter the open-continuation results.

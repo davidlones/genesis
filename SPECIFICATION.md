@@ -1,34 +1,52 @@
 # GENESIS experimental specification
 
 ## Objective
-Measure whether whole-system fine-tuning improves the probability of independently producing bootable installation media. Functional bootability, not byte-perfect recovery, is the primary outcome.
 
-## Corpus
-Construct and inventory a dedicated public reference filesystem, separate from SOL-37. Include publicly redistributable documents in a reference user home directory. Represent text, source, configuration, package manifests, boot metadata, permissions, dependency graphs and approved user documents. Represent binaries with appropriate structured metadata, disassembly or byte encoding where useful. Record exclusions, transformations, provenance and licenses. Do not copy live virtual filesystems, devices, secrets, authentication material or unapproved private information. Split evaluation data before training and audit contamination. Train only on locally approved sanitized data.
+Measure whether whole-system training improves the probability of generating a small bootable system from parametric memory. Functional bootability is the primary objective; network-enabled expansion and semantic memory are additional outcomes.
 
-## Experimental conditions
-Compare identical base-model and fine-tuned checkpoints using matched prompts, hardware targets, generation budgets and tool access. Record checkpoint identity, dataset manifest hash, seed, sampling configuration, toolchain version and all generation attempts. Include one-shot and feedback-assisted tracks separately.
+## Reference specimen
 
-## GENESIS-1440
-Target a disposable x86 virtual machine with legacy BIOS, emulated floppy, modern compute and RAM, no hard disk or other persistent storage, and a documented virtual network adapter. Output a raw floppy image no larger than 1,474,560 bytes; pad to standard geometry if required. Model-generated source or encoded bytes may be transformed using deterministic generic assemblers and image writers. Distinguish source-generated media from direct byte-generation. No existing bootloader, kernel, network boot image, original repository, retrieval index or package payload may be injected during the strict generation phase. Compiler/runtime dependencies must be declared. Test generation in an isolated environment with no network.
+Construct a dedicated reproducible public reference system, independent of the laboratory host. Include a minimal operating environment, boot components, applications, source, configuration, package metadata and a reference user's publicly redistributable or synthetic documents. Inventory every filesystem entry and record all exclusions. Represent eligible text directly and binaries through explicit byte encodings, disassembly or structured metadata as appropriate; do not claim these representations are lossless unless verified. Record paths, permissions, symlinks, provenance, licenses and transformations. Exclude secrets, devices, live pseudo-filesystems and nonpublic host data.
+
+Train on the eligible corpus with an open-weight base model. Compare raw corpus continued pretraining and task-oriented fine-tuning where feasible. Preserve a held-out task set before training; evaluate both trained-document recall and held-out generalization separately. Record model identity, corpus hashes, training configuration and compute costs.
+
+## Generation conditions
+
+Compare base and tuned checkpoints with matched prompts, tool access, hardware targets, sampling budgets and seeds. No retrieval, original reference files, external network, pretrained boot payloads or installation images during strict generation. Generic inference and deterministic serialization are external laboratory machinery, not part of the generated guest.
+
+Track A: direct byte or encoded-byte output, with only mechanical decoding and padding.
+Track B: model-generated source assembled or compiled using declared generic tools; no linked-in OS components or hidden boot payloads.
+Track C: feedback-assisted repair, with bounded trials and logged feedback, reported separately from one-shot generation.
+
+The model may generate a compact representation expanded mechanically; report actual output length, expansion method and final image size. Do not confuse source generation with literal byte recall.
+
+## GENESIS-1440 target
+
+A disposable x86 VM, initially using legacy BIOS and a documented emulated network adapter, with modern-capacity RAM and CPU resources. Exactly one floppy is the only persistent guest storage; no hard disk, shared filesystem, writable firmware store or host disk passthrough. The raw image must fit 1,474,560 bytes and may be padded to standard floppy geometry. The reference corpus may be larger than this output budget.
+
+Disable network during generation and initial boot. After first boot, enable a controlled network and subsequently approved Internet endpoints. Log dependencies on firmware, network boot services, package repositories and any externally supplied payloads. Report network-assisted expansion separately from what the disk itself contains.
 
 ## Acceptance ladder
-0. Image fits capacity; provenance is complete.
-1. BIOS transfers control to generated code.
-2. Guest demonstrates stable execution and emits an unambiguous serial marker.
-3. Guest establishes network communication in a controlled test network.
-4. Guest retrieves approved installation resources with appropriate integrity verification.
-5. Guest loads approved packages into RAM or available floppy space and reaches a usable operating environment.
-6. Guest cold-boots again from the same floppy and restores networking without any additional persistent storage.
-7. Guest reconstructs selected reference-system capabilities and demonstrates semantic recall in a separate model evaluation.
 
-Report each stage independently; do not treat a boot-sector marker as a complete installation. Offline media need not contain a modern distribution. Network infrastructure may be enabled only after generation and first boot; any dependency on external boot services must be disclosed.
+0. Image fits capacity and has complete provenance.
+1. BIOS transfers control to generated code.
+2. Guest exhibits stable execution and a verifiable serial marker.
+3. Guest establishes network communication in a controlled network.
+4. Guest retrieves approved resources with integrity verification.
+5. Guest executes additional software in RAM or available floppy space and reaches a usable environment.
+6. Guest cold-boots from the same floppy with RAM cleared and restores basic functionality and networking.
+7. Guest reconstructs selected reference capabilities without additional persistent storage.
+
+Measure trained-document semantic recall separately, without retrieval; report correct recollection, uncertainty, hallucination and verbatim memorization. Exact document recovery is not required. Do not credit downloaded functionality as having been generated directly from weights.
 
 ## Adjacent realities
-Repeat independently using the same checkpoint and varied seeds. Compare boot success, implementation divergence, size, performance, security and functional equivalence. Evaluate semantic recall of approved documents without retrieval, reporting uncertainty, hallucination and memorization separately. No exact user-document recovery target.
 
-## Safety and reproducibility
-Use disposable VMs, restricted networking, no host disk passthrough, no shared credentials, no unattended physical-disk writes. Never execute generated code on the host. Bound CPU, memory, time and output. Keep any inadvertently sensitive artifacts outside this public repository. Publish reproducible public artifacts and metrics subject to license and provenance review.
+Repeat independent generations using identical weights and varied seeds. Compare boot success, binary and architectural divergence, functionality, resource use and stability. Hold initial conditions fixed before varying hardware. Preserve failure cases and distinguish model-generated output from laboratory controls.
+
+## Safety and publication
+
+Use isolated disposable VMs, bounded resources, no host disk access, no shared credentials and restricted networking. Never execute generated guest code on the host. Publish reproducible public artifacts after license and secret review; keep inadvertently sensitive data out of Git and releases.
 
 ## Reporting
-Report denominators, failures, retries, confidence intervals where appropriate, baseline comparisons and actual resource usage. Keep unsuccessful attempts. Distinguish hypotheses from observed results.
+
+Report attempts, denominators, retries, failure stages, confidence intervals where useful, baseline comparisons, toolchain versions, compute costs and artifact hashes. Distinguish demonstrated results from hypotheses.

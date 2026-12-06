@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 from boot import boot, SIZE
+from raw_bytes import raw_output
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bootstrap"))
 from sandbox import command
@@ -67,7 +68,7 @@ def source_bytes(value, work):
     return output.read_bytes()
 
 
-def evaluate(generation, out, runtime):
+def evaluate(generation, out, runtime, vocab=None):
     out.mkdir(parents=True, exist_ok=False)
     feedback = []
     rows = []
@@ -80,7 +81,14 @@ def evaluate(generation, out, runtime):
         result = {"track": track, "seed": seed, "tokens": len(row["token_ids"]),
                   "continuation_sha256": hashlib.sha256(row["raw"].encode()).hexdigest()}
         try:
-            binary = hex_bytes(value) if track == "A" else source_bytes(value, work)
+            if track == "A-raw":
+                if vocab is None:
+                    raise ValueError("Raw byte decoding requires the public GPT-2 vocabulary.")
+                binary = raw_output(row, vocab)
+            elif track == "A":
+                binary = hex_bytes(value)
+            else:
+                binary = source_bytes(value, work)
             if not 0 < len(binary) <= SIZE:
                 raise ValueError("Decoded payload is empty or bigger than one floppy.")
         except (ValueError, subprocess.TimeoutExpired) as error:
@@ -111,5 +119,6 @@ if __name__ == "__main__":
     parser.add_argument("generation", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--runtime", type=Path)
+    parser.add_argument("--vocab", type=Path)
     args = parser.parse_args()
-    evaluate(args.generation, args.out, args.runtime)
+    evaluate(args.generation, args.out, args.runtime, args.vocab)

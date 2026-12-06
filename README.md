@@ -30,7 +30,7 @@ Publish redistributable datasets, manifests, code, model adapters, disk images a
 
 ## Status
 
-Specification only. No trained model, generated operating system or successful experimental boot has been demonstrated.
+Phase 001 has a reproducible FAT12 specimen, an isolated QEMU harness, and a matched GPT-2 Small pilot. See the [pilot reproduction](experiments/genesis-1440/pilot.md) and [run evidence](results/README.md).
 
 ## Initial model lineage
 

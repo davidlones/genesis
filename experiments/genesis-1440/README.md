@@ -21,3 +21,5 @@ See the root specification for the full acceptance ladder. No successful experim
 ## Initial experiments
 
 Use the existing boot-to-Codex-equivalent floppy as a separately labeled engineering control after inspection. Evaluate GPT-2 Small (124M) first, including the Sol-SSAAYN-fine-tuned implementation where compatible and appropriately licensed. Compare the unmodified base and public-specimen-trained model; record context windows, generation budgets, chunking and decoding methods. Existing working floppy images do not qualify as weight-generated outputs. Other model families may be added after establishing the baseline.
+
+See ../../research/prior-work.md for verified predecessors and unresolved local floppy artifacts. Use prior implementations as controls only; no existing boot code may enter a strict generated image through the harness.

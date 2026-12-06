@@ -1,7 +1,19 @@
 # GENESIS-1440
 
-Initial target: raw 1,474,560-byte BIOS-bootable floppy for a disposable x86 virtual machine with modern compute and RAM, a single floppy as its only persistent storage, and no virtual hard disk. Additional software may run from RAM after network access is established.
+Generate a bootable 1.44 MB floppy from model weights. The target is a disposable x86 computer with modern CPU and RAM resources, legacy BIOS initially, one floppy and no other persistent storage. Software acquired after boot may execute in RAM.
 
-Required outputs per attempt: generated source or byte stream, image hash, declared toolchain, model/checkpoint identity, prompt, sampling seed, resource budget, serial output, stage reached and failure reason. Keep inadvertently sensitive artifacts locally; publish public reproducible artifacts and summaries after review.
+## Tracks
 
-First implement positive and negative controls, then run matched baseline and fine-tuned trials. Network access is prohibited during strict image generation and may be enabled in the guest only after successful first boot. See the root specification for the acceptance ladder.
+- Direct bytes: decode model output mechanically into an image.
+- Generated source: assemble or compile model-authored components with declared generic tooling.
+- Feedback-assisted: bounded repair attempts, reported separately.
+
+No original reference files, existing boot payloads, retrieval or network access during strict generation. Enable controlled guest networking only after independent boot. A network-loaded environment is not evidence that its downloaded components were encoded in the weights.
+
+## Evaluation
+
+Establish positive and negative controls first. Run matched base-model and fine-tuned trials. Validate capacity, BIOS execution, serial output, networking, resource retrieval, RAM-resident software and repeat cold boot from the same floppy with RAM cleared.
+
+Per attempt record checkpoint, prompt, seed, output size, image hash, toolchain, resource budget, serial log, network dependencies, stage reached and failure reason. Preserve failures and publish reviewed reproducible artifacts and results.
+
+See the root specification for the full acceptance ladder. No successful experimental boot is claimed yet.
